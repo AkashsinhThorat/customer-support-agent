@@ -8,7 +8,7 @@ This agent classifies incoming user queries to determine if they concern shippin
 
 ## 🏗️ Architecture & Workflow
 
-The agent's logic is structured as a directed graph in [app/agent.py](file:///c:/Users/akash/customer-support-agent/app/agent.py):
+The agent's logic is structured as a directed graph in [app/agent.py](app/agent.py):
 
 ```
        [START]
@@ -31,7 +31,7 @@ The agent's logic is structured as a directed graph in [app/agent.py](file:///c:
 ### Key Components
 
 *   **Model Config**: Uses the `gemini-2.5-flash` model with HTTP retry policies.
-*   **Classifier**: Uses a structured Pydantic schema ([ClassificationOutput](file:///c:/Users/akash/customer-support-agent/app/agent.py#L49-L53)) to guarantee the LLM returns valid category JSON (`"shipping"` or `"unrelated"`).
+*   **Classifier**: Uses a structured Pydantic schema ([ClassificationOutput](app/agent.py#L49-L53)) to guarantee the LLM returns valid category JSON (`"shipping"` or `"unrelated"`).
 *   **FAQ Agent**: A playful, enthusiastic agent decorated with emojis that provides details on:
     *   🔍 **Tracking**: Via 10-digit tracking numbers on the website.
     *   🚚 **Rates**: Standard ($5.99), Express ($14.99), Next-Day ($29.99) — with **FREE standard shipping** for orders over $50!
@@ -42,11 +42,11 @@ The agent's logic is structured as a directed graph in [app/agent.py](file:///c:
 
 ## 🛠️ Project Structure
 
-*   [app/agent.py](file:///c:/Users/akash/customer-support-agent/app/agent.py): The main workflow definition (nodes, edges, model, and application container).
-*   [app/fast_api_app.py](file:///c:/Users/akash/customer-support-agent/app/fast_api_app.py): Exposes the agent workflow via FastAPI for local playground rendering and API calls.
-*   [test_workflow.py](file:///c:/Users/akash/customer-support-agent/test_workflow.py): A script to run queries locally in-memory using `InMemoryRunner`.
-*   [pyproject.toml](file:///c:/Users/akash/customer-support-agent/pyproject.toml): Configures project metadata, dependencies (like `google-adk`), dev tools (`pytest`, `ruff`), and ruff configuration.
-*   [agents-cli-manifest.yaml](file:///c:/Users/akash/customer-support-agent/agents-cli-manifest.yaml): Project manifest mapping the CLI toolchain to the directory structure.
+*   [app/agent.py](app/agent.py): The main workflow definition (nodes, edges, model, and application container).
+*   [app/fast_api_app.py](app/fast_api_app.py): Exposes the agent workflow via FastAPI for local playground rendering and API calls.
+*   [test_workflow.py](test_workflow.py): A script to run queries locally in-memory using `InMemoryRunner`.
+*   [pyproject.toml](pyproject.toml): Configures project metadata, dependencies (like `google-adk`), dev tools (`pytest`, `ruff`), and ruff configuration.
+*   [agents-cli-manifest.yaml](agents-cli-manifest.yaml): Project manifest mapping the CLI toolchain to the directory structure.
 
 ---
 
@@ -96,28 +96,12 @@ agents-cli run --url http://127.0.0.1:8081 --mode adk "How long does standard sh
 
 ---
 
-## 📦 How to Push to GitHub
+## 🧠 Reflection & Learnings
 
-To push this project to your GitHub account:
+This project was built to explore the complete agent developer lifecycle utilizing the **Google Agent Development Kit (ADK)** and the **Agents CLI**, inspired by the Google Developer Codelab [Agent Development Lifecycle Codelab](https://codelabs.developers.google.com/agents-cli-adk-lifecycle#8).
 
-1. Create a new empty repository on [GitHub](https://github.com/new) (do **not** initialize it with a README, license, or gitignore since they are already present in this folder).
-2. Initialize git locally, commit files, and push:
-   ```bash
-   # Initialize local git repository
-   git init
-
-   # Stage all files
-   git add .
-
-   # Commit files
-   git commit -m "Initial commit: customer support agent with ADK and Gemini"
-
-   # Rename branch to main
-   git branch -M main
-
-   # Add your GitHub remote URL (replace with your actual repository URL)
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
-
-   # Push to GitHub
-   git push -u origin main
-   ```
+Key learnings from this project include:
+1. **Unified CLI Toolchain**: Leveraging `agents-cli` for running local environments (`playground`), verification (`lint`), and evaluation loops.
+2. **Graph-Based Orchestration**: Designing stateful agent workflows using `@node` functions and `LlmAgent` nodes with conditional branch routing.
+3. **Structured Outputs**: Integrating Pydantic validation schemas (`ClassificationOutput`) to guarantee formatted data return from generative models.
+4. **Environment Isolation**: Handling local service configurations (such as port conflicts on `8080` by binding to `8081` on Windows) and managing background services.
