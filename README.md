@@ -98,10 +98,18 @@ agents-cli run --url http://127.0.0.1:8081 --mode adk "How long does standard sh
 
 ## 🧠 Reflection & Learnings
 
-This project was built to explore the complete agent developer lifecycle utilizing the **Google Agent Development Kit (ADK)** and the **Agents CLI**, inspired by the Google Developer Codelab [Agent Development Lifecycle Codelab](https://codelabs.developers.google.com/agents-cli-adk-lifecycle#8).
+This project was built following the Google Developer Codelab [Vibe Coding AI Agents: Managing the Agent Lifecycle with Agents CLI and ADK 2.0](https://codelabs.developers.google.com/agents-cli-adk-lifecycle#9).
 
-Key learnings from this project include:
-1. **Unified CLI Toolchain**: Leveraging `agents-cli` for running local environments (`playground`), verification (`lint`), and evaluation loops.
-2. **Graph-Based Orchestration**: Designing stateful agent workflows using `@node` functions and `LlmAgent` nodes with conditional branch routing.
-3. **Structured Outputs**: Integrating Pydantic validation schemas (`ClassificationOutput`) to guarantee formatted data return from generative models.
-4. **Environment Isolation**: Handling local service configurations (such as port conflicts on `8080` by binding to `8081` on Windows) and managing background services.
+### Core Takeaways & Learnings:
+*   **Tooling Setup**: Installed the `agents-cli` and configured the domain-specific workflow skills required for local and cloud-based agent iteration.
+*   **Scaffolding & Structure**: Bootstrapped a fully structured `customer-support-agent` using standard ADK templates, establishing an organized codebase layout.
+*   **ADK 2.0 Graph Workflow**: Explored the design of graph workflows using nodes (both functional `@node` decorated functions and `LlmAgent` instances), routing keys, and a root `Workflow` to orchestrate execution.
+*   **Code Quality & Verification**: Used `agents-cli lint` to run automated syntax, import, formatting, and spelling checks to maintain repository hygiene.
+*   **Interactive Validation**: Tested the agent behavior in real-time through the web-based development playground and CLI queries (`agents-cli run`), verifying classification and conditional routing.
+
+### What's Next?
+Following the agent lifecycle roadmap:
+1.  **Evaluation**: The next step is scoring agent responses against a defined test dataset using `agents-cli eval generate` and `agents-cli eval grade` to check for prompt regressions.
+2.  **Deployment**: Packaging and deploying the agent to production hosts (like Google Cloud Run or Agent Runtime) with `agents-cli deploy`.
+3.  **Observability**: Setting up production observability to stream traces and metrics to Google Cloud Trace and BigQuery.
+
